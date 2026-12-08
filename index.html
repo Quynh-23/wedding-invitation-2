@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#762322">
+  <title>Nguyễn Toàn Trung & Trần Thị Ngọc | Thiệp Mời</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="invitation-locked">
+  <div class="invitation-gate" id="invitationGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"
+    aria-describedby="gateDate">
+    <div class="gate-card">
+      <div class="gate-ornament" aria-hidden="true">囍</div>
+      <p class="gate-kicker">Trân trọng kính mời</p>
+      <h2 id="gateTitle">Toàn Trung <span>&amp;</span> Thị Ngọc</h2>
+      <p class="gate-date" id="gateDate">20 · 12 · 2026</p>
+      <div class="gate-divider" aria-hidden="true"><span>✦</span></div>
+      <p class="gate-note">Một ngày vui sẽ trọn vẹn hơn khi có sự hiện diện của bạn</p>
+      <button class="open-invitation" id="openInvitation" type="button">
+        <span>Mở thiệp</span>
+      </button>
+    </div>
+  </div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <button class="music-button" id="musicButton" aria-label="Bật nhạc">♫<span class="music-slash"></span></button>
+  <audio id="bgMusic" loop>
+    <source src="assets/wedding-music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="quick-menu" id="quickMenu" aria-label="Mở mục lục" aria-expanded="false">
+    <span aria-hidden="true">☰</span>
+  </button>
+  <div class="menu-panel" id="menuPanel" aria-hidden="true">
+    <a href="#top">Trang đầu</a><a href="#family">Gia đình</a><a href="#gallery">Lễ thành hôn</a>
+    <a href="#location">Địa điểm</a><a href="#rsvp">Xác nhận tham dự</a><a href="#story">Chuyện tình yêu</a>
+  </div>
+
+  <main class="wedding-page">
+    <section class="cover" id="top">
+      <div class="cover-copy">
+        <p class="save-date">Save The Date</p>
+        <p class="cover-date">20 . 12 . 2026</p>
+        <h1>Toàn Trung <span>&</span> Thị Ngọc</h1>
+      </div>
+      <div class="cover-image">
+        <img src="assets/hero-couple.jpg" alt="Cô dâu và chú rể">
+      </div>
+    </section>
+
+    <section class="family-section paper" id="family" data-reveal="from-left">
+      <div class="family-content">
+        <div class="parents">
+          <div><strong>Nhà trai</strong>
+            <p><strong>ÔNG NGUYỄN VĂN TÍNH</strong><br><strong>BÀ NGUYỄN THỊ NGỌC</strong>
+              <br><em style="margin: auto;">Phú Kim</em><br><em>Phù Cát – Gia Lai</em>
+            </p>
+          </div>
+          <div><strong>Nhà gái</strong>
+            <p><strong>ÔNG TRẦN SƠN</strong><br><strong>BÀ ĐẶNG THỊ LY</strong><br><em>Kiều Huyên</em><br><em>Phù Cát –
+                Gia Lai</em></p>
+          </div>
+        </div>
+        <div class="portraits">
+          <img src="assets/groom-portrait.jpg" alt="Chân dung chú rể">
+          <img src="assets/bride-portrait.jpg" alt="Chân dung cô dâu">
+        </div>
+        <div class="couple-names"><span>Nguyễn Toàn Trung<small>Út Nam</small></span><span>Trần Thị
+            Ngọc<br><small>Thứ Nữ</small></span></div>
+        <div class="countdown" aria-label="Đếm ngược ngày cưới">
+          <div><b id="countDays">00</b><span>ngày</span></div>
+          <div><b id="countHours">00</b><span>giờ</span></div>
+          <div><b id="countMinutes">00</b><span>phút</span></div>
+          <div><b id="countSeconds">00</b><span>giây</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section paper" id="gallery" data-reveal="from-right">
+      <header class="section-title">
+        <h2>Trân Trọng Kính Mời</h2>
+      </header>
+      <div class="gallery-triptych">
+        <img src="assets/gallery-1.jpg" alt="Ảnh cưới đôi bạn">
+        <img class="middle" src="assets/gallery-2.jpg" alt="Ảnh cưới trung tâm">
+        <img src="assets/gallery-3.jpg" alt="Ảnh cưới thân mật">
+      </div>
+      <p class="invitation-caption">HÔN LỄ ĐƯỢC CỬ HÀNH TẠI TƯ GIA NAM</p>
+      <p class="at">Vào lúc</p>
+      <div class="date-block">
+        <span>11:30</span>
+        <div><small>Chủ Nhật</small><b>20</b><small>Tháng 12</small></div>
+        <span>2026</span>
+      </div>
+      <p class="lunar-note">(Nhằm ngày 12 tháng 11 năm Bính Ngọ)</p>
+      <p class="invitation-caption reception-caption">TRÂN TRỌNG KÍNH MỜI DỰ TIỆC CHUNG VUI</p>
+      <p class="reception-place">Tư Gia Nam<br><small>Thôn Phú Kim – Xã Phù Cát – Tỉnh Gia Lai</small></p>
+      <div class="calendar">
+        <div class="calendar-top">12.2026</div>
+        <div class="weekdays">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+        </div>
+        <div class="days" id="calendarDays"></div>
+        <div class="year-watermark">2026</div>
+      </div>
+    </section>
+
+    <section class="location-section paper" id="location" data-reveal="from-bottom">
+      <header class="section-title location-title">
+        <h2>Địa Điểm Tổ Chức <span>📍</span></h2>
+      </header>
+      <h3>TƯ GIA NAM<br><span>Thôn Phú Kim – Xã Phù Cát – Tỉnh Gia Lai</span></h3>
+      <div class="map-box">
+        <iframe title="Bản đồ địa điểm tổ chức" loading="lazy" allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=2364%2BVXF,+Ba+Thang+Hai,+Thon+Phu+Kim,+Phu+Cat,+Gia+Lai,+Vietnam&output=embed">
+        </iframe>
+      </div>
+      <a class="map-open" href="https://maps.app.goo.gl/JNrB4VFEHb6KeVXS9" target="_blank" rel="noopener">Mở Google Maps
+        ↗</a>
+    </section>
+
+    <section class="rsvp-section paper" id="rsvp" data-reveal="zoom-in">
+      <header class="section-title">
+        <h2>Xác nhận tham dự</h2>
+      </header>
+      <div class="red-seal">囍</div>
+      <form class="rsvp-card" id="rsvpForm">
+        <h3>Xác nhận tham dự</h3>
+        <label for="guestName">Họ và tên</label>
+        <input id="guestName" name="name" type="text" placeholder="Nhập tên của bạn" required>
+        <fieldset>
+          <legend>Bạn sẽ tham dự chứ?</legend>
+          <label class="choice"><input type="radio" name="attendance" value="Có, tôi sẽ tham dự" checked> Có, tôi sẽ
+            tham dự</label>
+          <label class="choice"><input type="radio" name="attendance" value="Rất tiếc không thể tham dự"> Tôi bận, rất
+            tiếc không thể tham dự</label>
+        </fieldset>
+        <label for="guestCount">Số lượng người tham dự</label>
+        <select id="guestCount" name="guestCount">
+          <option value="1">1 người</option>
+          <option value="2">2 người</option>
+          <option value="3">3 người</option>
+          <option value="4">4 người</option>
+          <option value="5+">5 người trở lên</option>
+        </select>
+        <label for="guestWish">Lời chúc dành cho cô dâu chú rể</label>
+        <textarea id="guestWish" name="guestWish" maxlength="500" rows="4"
+          placeholder="Gửi những lời chúc tốt đẹp đến hai bạn nhé..."></textarea>
+        <button type="submit">Gửi xác nhận</button>
+        <p class="rsvp-message" id="rsvpMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="story" id="story">
+      <p class="quote script" data-reveal="from-left">Hạnh phúc lớn nhất chính là có thể đặt tay mình vào tay em.</p>
+      <div class="feature-card" data-reveal="from-right">
+        <div class="vertical-names"><span class="name-first">Trung</span><span class="name-amp">&amp;</span><span
+            class="name-last">Ngọc</span></div>
+        <img src="assets/gallery-4.jpg" alt="Kỷ niệm của Trung và Ngọc">
+      </div>
+      <article class="chapter" data-reveal="from-bottom">
+        <div class="chapter-quote-row" data-reveal="from-right">
+          <p class="script chapter-quote">Người ta nói cưới được nhau ấy là kết thúc đẹp. Đối với anh thì hoàn hảo là
+            phải được sống bên em
+          </p>
+        </div>
+        <div class="two-photos"><img src="assets/groom-portrait.jpg" alt="Chú rể"><img src="assets/bride-portrait.jpg"
+            alt="Cô dâu"></div>
+        <img class="wide-story" src="assets/gallery-5.jpg" alt="Cô dâu chú rể bên nhau">
+        <h3 class="script">Em à...</h3>
+        <div class="chapter-quote-row">
+          <p class="script chapter-quote" style="margin-bottom: 24px; text-align: end;">
+            Anh không nghĩ anh thật sự hiểu tình yêu là gì. Cho đến khi ở bên em
+          </p>
+        </div>
+
+        <div class="two-photos"><img src="assets/gallery-1.jpg" alt="Ảnh cưới"><img src="assets/gallery-3.jpg"
+            alt="Ảnh cưới"></div>
+      </article>
+      <div class="ending" data-reveal="zoom-in">
+        <img src="assets/hero-couple.jpg" alt="Ảnh kết thúc thiệp cưới">
+        <div class="thanks script">Thank You!</div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>

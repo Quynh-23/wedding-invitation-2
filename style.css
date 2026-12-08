@@ -1,0 +1,2384 @@
+* {
+    box-sizing: border-box
+}
+
+:root {
+    --wine: #762322;
+    --wine2: #8b2a25;
+    --paper: #fffef9;
+    --ink: #171312;
+    --rose: #d89b9b
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 18px
+}
+
+body {
+    margin: 0;
+    background: #e6e3df;
+    color: var(--ink);
+    font-family: "Playfair Display", Georgia, serif
+}
+
+button,
+input {
+    font: inherit
+}
+
+.mobile-status {
+    display: none
+}
+
+.wedding-page {
+    width: min(100%, 710px);
+    margin: 0 auto;
+    background: var(--wine);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 28px #0001
+}
+
+.cover {
+    height: calc(100svh - 16px);
+    min-height: 660px;
+    max-height: 1120px;
+    background: var(--wine);
+    color: #fffaf4;
+    position: relative;
+    padding: 28px 5.5% 0;
+    display: flex;
+    flex-direction: column
+}
+
+.cover-copy {
+    text-align: center;
+    position: relative;
+    z-index: 2
+}
+
+.save-date {
+    font-family: "Allura", cursive;
+    font-size: clamp(3.2rem, 9vw, 5.6rem);
+    line-height: .95;
+    margin: 0;
+    text-align: center;
+}
+
+.cover-date {
+    font-family: "Allura", cursive;
+    font-size: 1.5rem;
+    margin: 5px 0 5px;
+    text-align: center;
+}
+
+.cover h1 {
+    font-family: "Allura", cursive;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.12;
+    white-space: nowrap
+}
+
+.cover h1 span {
+    padding: 0 .12em
+}
+
+.cover-image {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0px auto 20px;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center
+}
+
+.cover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    position: relative;
+    z-index: 1
+}
+
+.double-happiness-bg {
+    position: absolute;
+    right: 17%;
+    top: 5%;
+    width: 27%;
+    aspect-ratio: 1;
+    border: 4px solid #c32b30;
+    border-radius: 15px;
+    color: #c32b30;
+    display: grid;
+    place-items: center;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-family: serif;
+    transform: rotate(5deg);
+    text-shadow: 0 0 4px #ed2b35;
+    opacity: .8
+}
+
+.vertical-brand {
+    position: absolute;
+    right: 8px;
+    bottom: 7%;
+    writing-mode: vertical-rl;
+    font: 600 1rem "Be Vietnam Pro", sans-serif;
+    letter-spacing: .13em;
+    color: #a95750
+}
+
+.paper {
+    background: var(--paper);
+    position: relative;
+    margin: 0 5.5%;
+    padding: 0 5.5% 38px
+}
+
+.paper:before,
+.paper:after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    background: var(--wine);
+    border-radius: 50%;
+    top: -22px
+}
+
+.paper:before {
+    left: -22px
+}
+
+.paper:after {
+    right: -22px
+}
+
+.family-section {
+    padding-top: 0;
+    margin-top: 0;
+    /* border-top: 8px solid var(--wine) */
+}
+
+.paper-title {
+    height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center
+}
+
+.cap-title {
+    margin: 0 -5.5%;
+    background: var(--paper);
+    border-radius: 90px 90px 0 0;
+    position: relative
+}
+
+.cap-title h2,
+.section-title h2 {
+    font-family: "Allura", cursive;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7.8vw, 4.2rem);
+    margin: 0;
+    line-height: 1
+}
+
+.family-content {
+    padding: 24px 0 22px
+}
+
+.parents {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    gap: 12px
+}
+
+.parents strong {
+    font-size: 1.3rem;
+    font-weight: 600
+}
+
+.parents p {
+    font-size: 1.12rem;
+    line-height: 1.45;
+    margin: 8px 0 0
+}
+
+.portraits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11%;
+    padding: 18px 6% 0
+}
+
+.portraits img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #0002
+}
+
+.couple-names {
+    display: grid;
+    grid-template-columns: 1fr 32px 1fr;
+    gap: 6px;
+    align-items: center;
+    text-align: center;
+    margin: 34px -2% 24px;
+    color: #8b4a48;
+    font-family: "Allura", cursive;
+    font-size: clamp(1.8rem, 5.4vw, 2.7rem);
+    white-space: nowrap
+}
+
+.couple-names b {
+    font-family: "Allura", cursive;
+    font-weight: 400;
+    font-size: 2.7rem;
+    color: #9e2727
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 14px
+}
+
+.countdown div {
+    width: 76px;
+    height: 100px;
+    border-radius: 5px;
+    background: #050505;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: "Be Vietnam Pro", sans-serif
+}
+
+.countdown b {
+    font-size: 1.5rem;
+    font-weight: 400
+}
+
+.countdown span {
+    font-size: 1.2rem
+}
+
+.gallery-section {
+    border-top: 8px solid var(--wine);
+    padding-top: 25px
+}
+
+.section-title {
+    text-align: center;
+    margin: 0 0 26px
+}
+
+.section-title h2 {
+    font-size: clamp(2.6rem, 7.5vw, 4.1rem)
+}
+
+.gallery-triptych {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 16px;
+    align-items: center;
+    margin: 0 -3% 34px
+}
+
+.gallery-triptych img {
+    width: 100%;
+    height: clamp(180px, 38vw, 300px);
+    object-fit: cover;
+    box-shadow: 0 10px 16px #0002
+}
+
+.gallery-triptych .middle {
+    height: clamp(230px, 46vw, 360px);
+    z-index: 1
+}
+
+.invitation-caption {
+    text-align: center;
+    font-size: clamp(.95rem, 2.8vw, 1.25rem);
+    margin: 0 0 26px;
+    white-space: nowrap
+}
+
+.at {
+    text-align: center;
+    font-size: 1.5rem;
+    margin: 0 0 20px
+}
+
+.date-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    margin: 0 auto 42px;
+    text-align: center;
+    font-size: 1.5rem
+}
+
+.date-block>span {
+    min-width: 75px
+}
+
+.date-block div {
+    border-left: 2px solid #222;
+    border-right: 2px solid #222;
+    padding: 12px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px
+}
+
+.date-block small {
+    font-size: 1.3rem
+}
+
+.date-block b {
+    font-size: 3rem;
+    font-style: italic
+}
+
+.calendar {
+    border: 2px solid #b8b8b8;
+    border-radius: 7px;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 18px;
+    background: white
+}
+
+.calendar-top {
+    background: var(--wine);
+    color: white;
+    padding: 12px 25px;
+    font: 2rem "Be Vietnam Pro", sans-serif
+}
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center
+}
+
+.weekdays {
+    padding: 25px 10px 15px;
+    font: 1rem "Be Vietnam Pro", sans-serif
+}
+
+.days {
+    padding: 0 10px;
+    position: relative;
+    z-index: 1
+}
+
+.days span {
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font: 1rem "Be Vietnam Pro", sans-serif
+}
+
+.days .wedding-day {
+    position: relative;
+    isolation: isolate;
+    color: #fff;
+    font-weight: 600
+}
+
+.days .wedding-day:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 44px;
+    height: 44px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-53%, -55%) rotate(0deg);
+    background: url("assets/fingerprint-heart.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
+.year-watermark {
+    position: absolute;
+    z-index: 0;
+    top: 43%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font: clamp(5rem, 17vw, 8rem) "Playfair Display", serif;
+    color: #e9dfe0;
+    pointer-events: none
+}
+
+.location-section {
+    border-top: 8px solid var(--wine);
+    padding-top: 26px;
+    text-align: center;
+    padding-bottom: 45px
+}
+
+.location-title {
+    margin-bottom: 18px
+}
+
+.location-title h2 {
+    font-size: clamp(2.5rem, 7vw, 3.8rem)
+}
+
+.location-title h2 span {
+    font-family: serif;
+    font-size: .55em;
+    vertical-align: middle
+}
+
+.location-section h3 {
+    font-size: clamp(1.25rem, 4vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.35;
+    margin: 0 0 28px
+}
+
+.map-box {
+    width: 88%;
+    aspect-ratio: 1.08;
+    margin: 0 auto;
+    overflow: hidden
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0
+}
+
+.map-open {
+    display: inline-block;
+    color: var(--wine);
+    margin-top: 16px;
+    font: 1rem "Be Vietnam Pro", sans-serif
+}
+
+.rsvp-section {
+    border-top: 8px solid var(--wine);
+    padding-top: 28px;
+    padding-bottom: 45px
+}
+
+.rsvp-section .section-title {
+    margin-bottom: 16px
+}
+
+.rsvp-section .section-title h2 {
+    font-size: clamp(2.8rem, 8vw, 4rem)
+}
+
+.red-seal {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 32px;
+    background: #b20d12;
+    color: #fff;
+    border: 7px double #fff;
+    outline: 3px solid #b20d12;
+    display: grid;
+    place-items: center;
+    font-size: 3.5rem;
+    line-height: 1
+}
+
+.rsvp-card {
+    width: min(100%, 490px);
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 34px 32px 28px;
+    box-shadow: 0 4px 16px #00000014;
+    font-family: "Be Vietnam Pro", sans-serif
+}
+
+.rsvp-card h3 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 0 0 30px;
+    font-weight: 600
+}
+
+.rsvp-card>label,
+.rsvp-card legend {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 10px
+}
+
+.rsvp-card input[type=text] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d6d6d6;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    margin-bottom: 22px
+}
+
+.rsvp-card fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 25px
+}
+
+.rsvp-card legend {
+    margin-bottom: 12px
+}
+
+.choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 1.1rem;
+    margin: 9px 0
+}
+
+.choice input {
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    accent-color: #b00
+}
+
+.rsvp-card button {
+    width: 100%;
+    border: 0;
+    border-radius: 4px;
+    padding: 14px;
+    background: #b90000;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer
+}
+
+.rsvp-message {
+    text-align: center;
+    color: #567b4d;
+    font-size: .95rem;
+    min-height: 1.2em
+}
+
+.story {
+    background: var(--wine);
+    color: #fffaf4;
+    padding: 35px 5.5% 0
+}
+
+.story-decor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 2.5rem;
+    padding: 0 3% 10px
+}
+
+.dress-art {
+    display: block;
+    width: 66%;
+    height: 330px;
+    object-fit: contain;
+    margin: 0 auto
+}
+
+.quote {
+    font-family: "Allura", cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    text-align: center;
+    line-height: 1.3;
+    margin: 18px 0 48px
+}
+
+.feature-card {
+    display: grid;
+    grid-template-columns: .38fr 1fr;
+    background: var(--paper);
+    color: var(--wine);
+    padding: 18px;
+    min-height: 470px
+}
+
+.vertical-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font: clamp(3rem, 9vw, 5rem) "Allura", cursive;
+    line-height: 1.05
+}
+
+.vertical-names span {
+    font-size: 1.3em
+}
+
+.feature-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    object-fit: cover;
+    object-position: center
+}
+
+.chapter {
+    background: var(--paper);
+    color: var(--wine);
+    margin: 34px 0 50px;
+    padding: 28px 18px;
+    text-align: center
+}
+
+.chapter-quote {
+    font: clamp(1.8rem, 5vw, 2.5rem) "Allura", cursive;
+    line-height: 1.35;
+    margin: 0 0 34px
+}
+
+.two-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 0 0 14px
+}
+
+.two-photos img {
+    width: 100%;
+    height: clamp(160px, 37vw, 290px);
+    object-fit: cover
+}
+
+.wide-story {
+    width: 100%;
+    height: clamp(260px, 65vw, 440px);
+    object-fit: cover
+}
+
+.chapter h3 {
+    font: clamp(2.6rem, 7vw, 4rem) "Allura", cursive;
+    text-align: right;
+    margin: 24px 0 0px
+}
+
+.chapter-small {
+    font: 1.1rem "Playfair Display", serif;
+    margin: 0 0 20px
+}
+
+.ending {
+    text-align: center;
+    height: clamp(520px, 110vw, 800px);
+    position: relative;
+    margin: 0 -5.5%
+}
+
+.ending img {
+    width: 80%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center
+}
+
+.thanks {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44%;
+    text-align: center;
+    background: #34100fa8;
+    padding: 20px 0;
+    font: clamp(3rem, 9vw, 5rem) "Allura", cursive;
+    letter-spacing: .18em
+}
+
+footer {
+    background: var(--paper);
+    color: var(--wine);
+    text-align: center;
+    padding: 24px 10px 34px;
+    font: 1rem "Playfair Display", serif
+}
+
+footer span {
+    color: #b77b75
+}
+
+footer small {
+    display: block;
+    margin-top: 7px
+}
+
+.float-tools {
+    position: fixed;
+    z-index: 20;
+    top: 14vh;
+    left: max(10px, calc((100vw - 710px)/2 + 12px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.tool {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-decoration: none;
+    background: #fff;
+    color: #191919;
+    font-size: 2rem;
+    box-shadow: 0 5px 14px #0002
+}
+
+.tool-edit {
+    background: #fff0f1;
+    box-shadow: 0 5px 0 #fa3c70, 0 8px 18px #0002
+}
+
+.tool-heart {
+    color: #e84d75;
+    font-size: 2.5rem
+}
+
+.music-button {
+    position: fixed;
+    z-index: 20;
+    top: 2vh;
+    right: max(12px, calc((100vw - 710px)/2 + 12px));
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: #111;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer
+}
+
+.music-slash {
+    position: absolute;
+    top: 4px;
+    left: 27px;
+    width: 2px;
+    height: 47px;
+    background: white;
+    transform: rotate(-42deg)
+}
+
+.music-button.playing .music-slash {
+    display: none
+}
+
+.quick-menu {
+    position: fixed;
+    z-index: 21;
+    right: max(12px, calc((100vw - 710px)/2 + 12px));
+    bottom: 2vh;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: #111;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    box-shadow: 0 5px 14px #0002;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.quick-menu span {
+    display: block;
+    font: 1.65rem/1 Arial, sans-serif;
+    transform: translateY(-1px);
+}
+
+.quick-menu:hover {
+    transform: scale(1.05);
+}
+
+.quick-menu[aria-expanded="true"] {
+    background: #762322;
+}
+
+.menu-panel {
+    position: fixed;
+    z-index: 22;
+    right: max(82px, calc((100vw - 710px)/2 + 82px));
+    bottom: 2vh;
+    display: none;
+    flex-direction: column;
+    background: #fffdf7;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #0003;
+    padding: 12px;
+    min-width: 175px
+}
+
+.menu-panel.open {
+    display: flex
+}
+
+.menu-panel a {
+    padding: 10px 12px;
+    color: var(--wine);
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+    font: 1rem "Be Vietnam Pro", sans-serif
+}
+
+.menu-panel a:last-child {
+    border: 0
+}
+
+@media(max-width:520px) {
+    .mobile-status {
+        height: 85px;
+        background: #fff;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 28px 12% 0;
+        color: #111;
+        font: 600 1.2rem Arial
+    }
+
+    .wedding-page {
+        width: 100%;
+        box-shadow: none
+    }
+
+    .cover {
+        height: calc(100svh - 85px);
+        min-height: 590px;
+        padding: 25px 5.5% 0
+    }
+
+    .cover h1 {
+        font-size: clamp(2.2rem, 7.8vw, 3.4rem)
+    }
+
+    .cover-date {
+        font-size: 1.2rem;
+        margin-bottom: 18px
+    }
+
+    .cover-image {
+        margin-top: 20px
+    }
+
+    .paper {
+        margin-left: 5.5%;
+        margin-right: 5.5%;
+        padding-left: 5.5%;
+        padding-right: 5.5%
+    }
+
+    .paper-title {
+        height: 104px
+    }
+
+    .parents strong {
+        font-size: 1.1rem
+    }
+
+    .parents p {
+        font-size: .96rem
+    }
+
+    .portraits {
+        gap: 12%;
+        padding-left: 4%;
+        padding-right: 4%
+    }
+
+    .couple-names {
+        font-size: clamp(1.45rem, 5.2vw, 2rem);
+        grid-template-columns: 1fr 26px 1fr;
+        margin-top: 28px
+    }
+
+    .couple-names b {
+        font-size: 2.2rem
+    }
+
+    .countdown {
+        gap: 12px
+    }
+
+    .countdown div {
+        width: clamp(52px, 11vw, 76px);
+        height: 100px
+    }
+
+    .countdown b {
+        font-size: 1.3rem
+    }
+
+    .countdown span {
+        font-size: 1rem
+    }
+
+    .gallery-triptych {
+        gap: 10px;
+        margin-bottom: 30px
+    }
+
+    .gallery-triptych img {
+        height: clamp(160px, 36vw, 255px)
+    }
+
+    .gallery-triptych .middle {
+        height: clamp(210px, 46vw, 320px)
+    }
+
+    .invitation-caption {
+        font-size: .85rem;
+        letter-spacing: -.02em
+    }
+
+    .date-block {
+        gap: 12px;
+        font-size: 1.2rem
+    }
+
+    .date-block>span {
+        min-width: 54px
+    }
+
+    .date-block div {
+        padding: 10px 15px
+    }
+
+    .date-block small {
+        font-size: 1.05rem
+    }
+
+    .date-block b {
+        font-size: 3rem
+    }
+
+    .days span {
+        height: clamp(31px, 6.7vw, 48px);
+        font-size: .85rem
+    }
+
+    .weekdays {
+        font-size: .85rem;
+        padding-top: 20px
+    }
+
+    .calendar-top {
+        font-size: 1.8rem
+    }
+
+    .rsvp-card {
+        padding: 26px 22px
+    }
+
+    .story {
+        padding-top: 28px
+    }
+
+    .dress-art {
+        height: 290px
+    }
+
+    .feature-card {
+        min-height: 0;
+        padding: 14px;
+        grid-template-columns: .38fr 1fr
+    }
+
+    .feature-card img {
+        min-height: 390px
+    }
+
+    .vertical-names {
+        font-size: clamp(2.5rem, 8vw, 3.8rem)
+    }
+
+    .chapter {
+        padding: 25px 14px
+    }
+
+    .two-photos {
+        gap: 8px
+    }
+
+    .two-photos img {
+        height: clamp(150px, 38vw, 240px)
+    }
+
+    .float-tools {
+        left: 14px;
+        top: 13vh
+    }
+
+    .tool {
+        width: 56px;
+        height: 56px
+    }
+
+    .music-button {
+        right: 14px;
+        top: 13vh
+    }
+
+    .quick-menu {
+        right: 14px;
+        bottom: 13vh
+    }
+
+    .menu-panel {
+        right: 82px;
+        bottom: 13vh
+    }
+}
+
+@media(min-width:521px) {
+    .mobile-status {
+        display: none
+    }
+}
+
+/* =========================================================
+   RESPONSIVE POLISH: stable cover spacing, readable headings,
+   compact floating controls, and no horizontal overflow.
+   ========================================================= */
+:root {
+    --page-width: 820px;
+    --control-size: 42px;
+}
+
+.wedding-page {
+    width: min(100%, var(--page-width));
+}
+
+.cover {
+    /* Keep the cover visually balanced without viewport-height
+       dependent gaps between the title and the couple. */
+    height: auto;
+    min-height: min(760px, 100svh);
+    max-height: none;
+    padding: clamp(24px, 4.2vw, 42px) clamp(16px, 5.5%, 48px) 18px;
+}
+
+.cover-copy {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.save-date {
+    font-size: clamp(2.7rem, 7.2vw, 5rem);
+    line-height: .98;
+    overflow-wrap: anywhere;
+}
+
+.cover-date {
+    font-size: clamp(1rem, 4.2vw, 2
+    .35rem);
+    margin: 8px 0 clamp(12px, 2.2vw, 22px);
+}
+
+.cover h1 {
+    font-size: clamp(2rem, 9.3vw, 4.15rem);
+    line-height: 1.08;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+.cover h1 span {
+    display: inline-block;
+    padding-inline: .1em;
+}
+
+.cover-image {
+    flex: 0 1 auto;
+    width: min(100%, 650px);
+    height: clamp(360px, 67svh, 650px);
+    min-height: 0;
+    margin: clamp(12px, 2.4vw, 24px) auto 0;
+    align-items: center;
+}
+
+.cover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.paper,
+.story,
+.chapter,
+.rsvp-card {
+    min-width: 0;
+}
+
+.couple-names {
+    grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr);
+    white-space: normal;
+    font-size: clamp(1.45rem, 3.5vw, 2.35rem);
+    line-height: 1.05;
+    margin: clamp(22px, 3vw, 34px) 0 22px;
+}
+
+.couple-names span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.couple-names b {
+    font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+}
+
+.countdown {
+    flex-wrap: wrap;
+    gap: clamp(8px, 1.4vw, 14px);
+}
+
+.countdown div {
+    width: clamp(58px, 8vw, 76px);
+    height: clamp(76px, 10vw, 96px);
+}
+
+.gallery-triptych {
+    gap: clamp(8px, 1.8vw, 16px);
+    margin-inline: 0;
+}
+
+.invitation-caption {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.35;
+    font-size: clamp(.85rem, 1.7vw, 1.2rem);
+}
+
+.date-block {
+    gap: clamp(10px, 2.2vw, 24px);
+    font-size: clamp(1.05rem, 6.5vw, 2.85rem);
+}
+
+.date-block>span {
+    min-width: 0;
+    width: 22%;
+}
+
+.date-block div {
+    padding: 10px clamp(12px, 2.4vw, 25px);
+}
+
+.calendar {
+    width: 100%;
+}
+
+.location-section h3 {
+    overflow-wrap: break-word;
+}
+
+.feature-card {
+    min-height: 0;
+}
+
+.feature-card img {
+    min-height: 0;
+    max-height: 650px;
+}
+
+.music-button,
+.quick-menu {
+    width: var(--control-size);
+    height: var(--control-size);
+    font-size: 1.5rem;
+    border-width: 1.5px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px #0003;
+}
+
+.music-button {
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, calc((100vw - var(--page-width))/2 + 12px));
+    line-height: 1;
+}
+
+.music-slash {
+    top: 3px;
+    left: 20px;
+    height: 35px;
+    width: 1.5px;
+}
+
+.quick-menu {
+    right: max(12px, calc((100vw - var(--page-width))/2 + 12px));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    font-size: 1.35rem;
+}
+
+.quick-menu span {
+    font-size: 1.25rem;
+}
+
+.menu-panel {
+    right: max(62px, calc((100vw - var(--page-width))/2 + 62px));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: min(230px, calc(100vw - 80px));
+}
+
+.menu-panel a {
+    padding: 9px 10px;
+    font-size: .9rem;
+}
+
+@media (min-width: 821px) {
+    .cover {
+        min-height: 740px;
+    }
+
+    .cover-image {
+        height: min(62svh, 620px);
+    }
+}
+
+@media (max-width: 820px) {
+    .cover {
+        min-height: 0;
+    }
+
+    .cover-image {
+        height: clamp(330px, 68svh, 590px);
+    }
+
+    .paper-title {
+        height: clamp(78px, 13vw, 104px);
+    }
+
+    .parents strong {
+        font-size: clamp(1rem, 2.3vw, 1.25rem);
+    }
+
+    .parents p {
+        font-size: clamp(.9rem, 2vw, 1.08rem);
+        overflow-wrap: anywhere;
+    }
+
+    .gallery-triptych img {
+        height: clamp(150px, 30vw, 270px);
+    }
+
+    .gallery-triptych .middle {
+        height: clamp(190px, 37vw, 330px);
+    }
+
+    .rsvp-card {
+        padding: clamp(20px, 4vw, 32px);
+    }
+}
+
+@media (max-width: 520px) {
+    :root {
+        --control-size: 38px;
+    }
+
+    .wedding-page {
+        width: 100%;
+    }
+
+    .cover {
+        min-height: 0;
+        height: auto;
+        padding: 32px 16px 12px;
+    }
+
+    .save-date {
+        font-size: clamp(2.65rem, 11vw, 3.5rem);
+    }
+
+    .cover-date {
+        font-size: 1.55rem;
+        margin: 6px 0 12px;
+    }
+
+    .cover h1 {
+        font-size: clamp(2.5rem, 7.4vw, 2.65rem);
+        line-height: 1.08;
+        max-width: 100%;
+    }
+
+    .cover-image {
+        width: 100%;
+        height: clamp(340px, 108vw, 520px);
+        margin: 10px auto 0;
+    }
+
+    .paper {
+        margin-left: 5%;
+        margin-right: 5%;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .family-content {
+        padding-top: 16px;
+    }
+
+    .parents {
+        gap: 8px;
+    }
+
+    .parents strong {
+        font-size: .72rem;
+    }
+
+    .parents p {
+        font-size: .72rem;
+        line-height: 1.45;
+    }
+
+    .portraits {
+        gap: 8%;
+        padding: 16px 4% 0;
+    }
+
+    .couple-names {
+        grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+        gap: 3px;
+        font-size: clamp(1.15rem, 4.7vw, 1.65rem);
+        margin: 22px 0 18px;
+    }
+
+    .couple-names b {
+        font-size: 1.7rem;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .countdown div {
+        width: calc((100% - 21px)/4);
+        max-width: 68px;
+        height: 76px;
+        gap: 4px;
+    }
+
+    .countdown b {
+        font-size: 1.12rem;
+    }
+
+    .countdown span {
+        font-size: .82rem;
+    }
+
+    .section-title h2,
+    .cap-title h2 {
+        font-size: clamp(2.25rem, 8.4vw, 3rem);
+        text-wrap: balance;
+    }
+
+    .gallery-triptych {
+        gap: 7px;
+        margin-bottom: 24px;
+    }
+
+    .gallery-triptych img {
+        height: clamp(140px, 43vw, 205px);
+    }
+
+    .gallery-triptych .middle {
+        height: clamp(180px, 53vw, 250px);
+    }
+
+    .invitation-caption {
+        font-size: .82rem;
+        letter-spacing: 0;
+        margin-bottom: 20px;
+    }
+
+    .date-block {
+        gap: 8px;
+        font-size: 2rem;
+        margin-bottom: 28px;
+    }
+
+    .date-block>span {
+        width: 30%;
+        min-width: 0;
+    }
+
+    .date-block div {
+        padding: 8px 10px;
+    }
+
+    .date-block small {
+        font-size: .9rem;
+    }
+
+    .date-block b {
+        font-size: 2.5rem;
+    }
+
+    .calendar-top {
+        padding: 10px 14px;
+        font-size: 1.45rem;
+    }
+
+    .weekdays {
+        padding: 18px 4px 12px;
+        font-size: .75rem;
+    }
+
+    .days {
+        padding: 0 4px;
+    }
+
+    .days span {
+        height: clamp(31px, 8vw, 40px);
+        font-size: .78rem;
+    }
+
+    .year-watermark {
+        font-size: clamp(4.2rem, 19vw, 6.5rem);
+    }
+
+    .location-title h2 {
+        font-size: clamp(2.1rem, 8vw, 2.8rem);
+    }
+
+    .location-section h3 {
+        font-size: 1.1rem;
+    }
+
+    .map-box {
+        width: 100%;
+    }
+
+    .rsvp-section .section-title h2 {
+        font-size: clamp(2.3rem, 8.5vw, 3rem);
+    }
+
+    .red-seal {
+        width: 86px;
+        height: 86px;
+        font-size: 2.7rem;
+        margin-bottom: 22px;
+    }
+
+    .rsvp-card {
+        padding: 22px 16px;
+    }
+
+    .rsvp-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 22px;
+    }
+
+    .rsvp-card>label,
+    .rsvp-card legend,
+    .choice {
+        font-size: .95rem;
+    }
+
+    .rsvp-card input[type=text] {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    .story {
+        padding: 24px 5% 0;
+    }
+
+    .quote {
+        font-size: clamp(1.75rem, 7vw, 2.35rem);
+        margin: 14px 0 28px;
+    }
+
+    .feature-card {
+        grid-template-columns: .32fr 1fr;
+        padding: 10px;
+    }
+
+    .feature-card img {
+        height: clamp(280px, 88vw, 410px);
+        min-height: 0;
+    }
+
+    .vertical-names {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    .chapter {
+        padding: 22px 10px;
+        margin: 24px 0 34px;
+    }
+
+    .chapter-quote {
+        font-size: clamp(1.55rem, 7vw, 2.1rem);
+    }
+
+    .two-photos {
+        gap: 6px;
+    }
+
+    .two-photos img {
+        height: clamp(130px, 40vw, 190px);
+    }
+
+    .wide-story {
+        height: clamp(210px, 66vw, 330px);
+    }
+
+    .chapter-small {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .ending {
+        height: clamp(400px, 125vw, 600px);
+    }
+
+    .thanks {
+        font-size: clamp(2.6rem, 10vw, 3.7rem);
+        letter-spacing: .1em;
+    }
+
+    /* Buttons are compact and pinned to safe screen edges.
+       Their smaller footprint avoids covering headings. */
+    .music-button {
+        top: max(10px, env(safe-area-inset-top));
+        right: 10px;
+    }
+
+    .quick-menu {
+        right: 10px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .menu-panel {
+        right: 58px;
+        bottom: max(10px, env(safe-area-inset-bottom));
+        min-width: 155px;
+    }
+
+    .music-slash {
+        left: 18px;
+        height: 31px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cover h1 {
+        font-size: clamp(1.65rem, 7.2vw, 2rem);
+    }
+
+    .couple-names {
+        font-size: 1.08rem;
+        grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    }
+
+    .couple-names b {
+        font-size: 1.45rem;
+    }
+
+    .countdown div {
+        height: 70px;
+    }
+
+    .countdown span {
+        font-size: .72rem;
+    }
+
+    .date-block {
+        font-size: .9rem;
+    }
+
+    .date-block div {
+        padding-inline: 7px;
+    }
+}
+
+
+/* Vietnamese wedding typography and updated invitation information */
+body,
+.parents p,
+.date-block,
+.invitation-caption,
+.at,
+.lunar-note,
+.reception-place,
+.reception-time,
+.location-event,
+.rsvp-card,
+.chapter-small {
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.parents strong,
+.invitation-caption,
+.reception-time,
+.location-event strong,
+.rsvp-card h3,
+.rsvp-card button {
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+.couple-names {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+    white-space: normal;
+    line-height: 1.08;
+}
+
+.couple-names span {
+    font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+}
+
+.couple-names small {
+    display: inline-block;
+    margin-top: 4px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: .72em;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.couple-names b {
+    font-family: "Allura", cursive;
+}
+
+.lunar-note {
+    margin: -12px 0 24px;
+    text-align: center;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    font-style: italic;
+}
+
+.reception-caption {
+    margin-top: 20px;
+}
+
+.reception-place {
+    text-align: center;
+    color: var(--wine);
+    font-size: clamp(1.7rem, 4.4vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 8px 0 4px;
+}
+
+.reception-place small {
+    display: inline-block;
+    margin: 6px 0 26px;
+    color: var(--ink);
+    font-size: .62em;
+    font-weight: 400;
+}
+
+.reception-time,
+.location-event {
+    text-align: center;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    margin: 8px 0 18px;
+}
+
+.location-section h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.7rem, 4.2vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--wine);
+}
+
+.location-section h3 span {
+    font-size: .72em;
+    font-weight: 400;
+    color: var(--ink);
+}
+
+.rsvp-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 112px;
+    resize: vertical;
+    margin: 8px 0 20px;
+    padding: 13px 14px;
+    border: 1px solid #d8d4d0;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1.0rem/1.45 "Playfair Display", Georgia, serif;
+    outline-color: var(--wine);
+}
+
+.rsvp-card textarea::placeholder {
+    color: #99918c;
+}
+
+.rsvp-card label[for="guestWish"] {
+    display: block;
+    margin-top: 18px;
+    font-size: 1.12rem;
+    font-weight: 600;
+}
+
+@media (max-width: 520px) {
+    .couple-names span {
+        font-size: clamp(1.0rem, 4.4vw, 1.6rem);
+    }
+
+    .reception-place {
+        font-size: 1.65rem;
+    }
+
+    .reception-time,
+    .location-event {
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    .lunar-note {
+        margin-top: -8px;
+    }
+}
+
+.script {
+    font-family: "Allura", cursive;
+}
+
+
+/* Scroll reveal with varied entrances for each major invitation section. */
+body.reveal-ready [data-reveal] {
+    opacity: 0;
+    transition:
+        opacity 760ms cubic-bezier(.2, .7, .25, 1),
+        transform 760ms cubic-bezier(.2, .7, .25, 1);
+    will-change: opacity, transform;
+}
+
+body.reveal-ready [data-reveal="from-left"] {
+    transform: translate3d(-54px, 0, 0);
+}
+
+body.reveal-ready [data-reveal="from-right"] {
+    transform: translate3d(54px, 0, 0);
+}
+
+body.reveal-ready [data-reveal="from-bottom"] {
+    transform: translate3d(0, 42px, 0);
+}
+
+body.reveal-ready [data-reveal="zoom-in"] {
+    transform: scale(.94);
+}
+
+body.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
+/* Keep the existing ampersand element centered between the two name blocks. */
+.couple-names {
+    align-items: center;
+}
+
+.couple-names>b {
+    display: flex;
+    align-self: center;
+    align-items: center;
+    justify-content: center;
+    min-height: 1.25em;
+    line-height: 1;
+    font-size: clamp(2.1rem, 4.8vw, 2.7rem);
+    transform: translateY(.03em);
+}
+
+/* Small screens: reduce horizontal travel to avoid clipping at the viewport edge. */
+@media (max-width: 520px) {
+    body.reveal-ready [data-reveal="from-left"] {
+        transform: translate3d(-24px, 0, 0);
+    }
+
+    body.reveal-ready [data-reveal="from-right"] {
+        transform: translate3d(24px, 0, 0);
+    }
+
+    body.reveal-ready [data-reveal="from-bottom"] {
+        transform: translate3d(0, 26px, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.reveal-ready [data-reveal],
+    body.reveal-ready [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
+
+
+/* Refined vertical couple names: three deliberate lines, centered beside the portrait. */
+.feature-card {
+    grid-template-columns: minmax(92px, .38fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.vertical-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .06em;
+    min-width: 0;
+    line-height: 1.02;
+    white-space: nowrap;
+    font-size: clamp(2.35rem, 6.4vw, 4.4rem);
+}
+
+.vertical-names .name-first,
+.vertical-names .name-last {
+    display: block;
+}
+
+.vertical-names .name-amp {
+    display: block;
+    font-size: 1.62em;
+    line-height: 1;
+    margin: .02em 0 .04em;
+}
+
+/* Chapter quote layout: supporting photo on the left, handwritten quote on the right. */
+.chapter-quote-row {
+    display: grid;
+    grid-template-columns: minmax(92px, .38fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 3vw, 24px);
+    margin: 0 0 28px;
+    text-align: center;
+}
+
+.chapter-quote-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.12;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #fff;
+    box-shadow: 0 5px 16px rgba(50, 20, 18, .16);
+}
+
+.chapter-quote-row .chapter-quote {
+    margin: 0;
+    min-width: 0;
+    font-size: clamp(1.4rem, 3.2vw, 2rem);
+    line-height: 1.38;
+    text-align: right;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 520px) {
+    .feature-card {
+        grid-template-columns: minmax(78px, .38fr) minmax(0, 1fr);
+        padding: 12px;
+        min-height: 0;
+        gap: 8px;
+    }
+
+    .feature-card img {
+        min-height: 300px;
+    }
+
+    .vertical-names {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+    }
+
+    .chapter-quote-row {
+        grid-template-columns: minmax(86px, .38fr) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .chapter-quote-photo {
+        aspect-ratio: 1 / 1.12;
+        border-width: 2px;
+    }
+
+    .chapter-quote-row .chapter-quote {
+        font-size: clamp(1.12rem, 4.2vw, 1.45rem);
+        line-height: 1.35;
+    }
+}
+
+@media (max-width: 360px) {
+    .gate-card {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .feature-card {
+        grid-template-columns: minmax(68px, .36fr) minmax(0, 1fr);
+    }
+
+    .vertical-names {
+        font-size: 1.8rem;
+    }
+
+    .chapter-quote-row {
+        grid-template-columns: minmax(76px, .36fr) minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .chapter-quote-row .chapter-quote {
+        font-size: 1.05rem;
+    }
+}
+
+
+/* Family names: emphasize parents' names while keeping hometown lines lighter. */
+.parents p strong {
+    font-weight: 700;
+    color: inherit;
+}
+
+/* Couple names: keep the groom's full name on one line and improve legibility. */
+.couple-names {
+    grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+    gap: 3px;
+    margin-left: 0;
+    margin-right: 0;
+    font-size: clamp(1.18rem, 3.8vw, 2.15rem);
+    letter-spacing: -.025em;
+}
+
+.couple-names>span {
+    min-width: 0;
+    white-space: nowrap;
+    line-height: 1.12;
+}
+
+.couple-names>span:first-child {
+    font-size: clamp(1.22rem, 3.5vw, 1.9rem);
+}
+
+.couple-names>span:last-child {
+    font-size: clamp(1.22rem, 3.8vw, 2rem);
+}
+
+.couple-names small {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: .66em;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.couple-names>b {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1;
+}
+
+/* Chapter quote now spans the available width, without the adjacent photo. */
+.chapter-quote-row {
+    display: block;
+    width: 100%;
+    margin: 0 0 22px;
+}
+
+.chapter-quote-row .chapter-quote {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.9rem, 4vw, 2.35rem);
+    line-height: 1.25;
+}
+
+/* Smaller chapter caption avoids awkward one-word wrapped lines. */
+.chapter-small {
+    max-width: 100%;
+    font-size: clamp(.78rem, 2.5vw, .98rem);
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    margin: 0 auto 18px;
+}
+
+@media (max-width: 390px) {
+    .gate-card {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .couple-names {
+        grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+        gap: 1px;
+        font-size: 1.05rem;
+    }
+
+    .couple-names>span:first-child {
+        font-size: .92rem;
+    }
+
+    .couple-names>span:last-child {
+        font-size: 1rem;
+    }
+
+    .couple-names>b {
+        font-size: 1.7rem;
+    }
+
+    .chapter-small {
+        font-size: .76rem;
+        line-height: 1.4;
+    }
+}
+
+
+/* Parent names: bold text only, never a colored highlight. */
+.parents p strong {
+    display: inline;
+    font-weight: 700;
+    background: transparent !important;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Couple names: two equal columns with the ampersand independently centered
+   over the exact midpoint of the complete name row, regardless of name length. */
+.couple-names {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.couple-names>span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-width: 0;
+    padding: 0 13px;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.12;
+    font-size: clamp(.92rem, 3.3vw, 1.85rem);
+    letter-spacing: -.025em;
+}
+
+.couple-names>span:first-child {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.couple-names>span:last-child {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.couple-names>span small {
+    display: block;
+    margin-top: 4px;
+    font-size: .68em;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.couple-names>b {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 1.35em;
+    padding: 0;
+    margin: 0;
+    background: var(--paper);
+    line-height: 1;
+    font-size: clamp(1.8rem, 4.2vw, 2.5rem);
+    transform: translate(-50%, -50%);
+}
+
+@media (max-width: 390px) {
+    .gate-card {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .couple-names>span {
+        padding-left: 10px;
+        padding-right: 10px;
+        font-size: clamp(.88rem, 4.1vw, 1.05rem);
+    }
+
+    .couple-names>b {
+        width: 24px;
+        font-size: 1.65rem;
+    }
+}
+
+
+/* ===== Opening cover: user-initiated entry enables background music ===== */
+body.invitation-locked {
+    overflow: hidden;
+    height: 100%;
+}
+
+.invitation-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    overflow-y: auto;
+    padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    background: var(--wine);
+    color: #fffaf4;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .85s ease, visibility .85s ease;
+}
+
+.invitation-gate::before,
+.invitation-gate::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border: 1px solid rgba(239, 218, 183, .52);
+    inset: 13px;
+}
+
+.invitation-gate::after {
+    inset: 19px;
+    border-color: rgba(239, 218, 183, .2);
+}
+
+.gate-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 480px);
+    padding: clamp(28px, 7vw, 48px) 22px;
+    text-align: center;
+    border: 1px solid rgba(245, 225, 194, .55);
+    background: linear-gradient(160deg, rgba(255, 255, 255, .07), rgba(30, 0, 0, .08));
+    box-shadow: 0 18px 60px rgba(22, 0, 0, .2), inset 0 0 0 5px rgba(255, 255, 255, .025);
+}
+
+.gate-ornament {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    border: 1px solid rgba(239, 218, 183, .72);
+    border-radius: 50%;
+    color: #f0d9b8;
+    font: 2rem/1 Georgia, serif;
+}
+
+.gate-kicker {
+    margin: 0 0 13px;
+    color: #e8cfb3;
+    font: 500 .72rem/1.5 "Be Vietnam Pro", sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.gate-card h2 {
+    margin: 0;
+    color: #fffaf4;
+    font: 400 clamp(2.6rem, 9vw, 3rem)/1.05 "Allura", cursive;
+}
+
+.gate-card h2 span {
+    display: inline-block;
+    padding: 0 .08em;
+    color: #e8c8a5;
+}
+
+.gate-date {
+    margin: 12px 0 0;
+    color: #f0dfc9;
+    font: 500 .95rem/1.5 "Playfair Display", Georgia, serif;
+    letter-spacing: .2em;
+}
+
+.gate-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: min(220px, 70%);
+    margin: 24px auto 18px;
+    color: #e8c8a5;
+    font-size: .8rem;
+}
+
+.gate-divider::before,
+.gate-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(239, 218, 183, .48);
+}
+
+.gate-note {
+    max-width: 290px;
+    margin: 0 auto 25px;
+    color: rgba(255, 250, 244, .86);
+    font: italic 400 1.1rem/1.6 "Playfair Display", Georgia, serif;
+}
+
+.open-invitation {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    min-width: 174px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border: 1px solid #f0d9b8;
+    border-radius: 2px;
+    background: #f7eee2;
+    color: #702322;
+    cursor: pointer;
+    font: 600 .85rem "Be Vietnam Pro", sans-serif;
+    letter-spacing: .08em;
+    box-shadow: 0 7px 22px rgba(22, 0, 0, .18);
+    transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+.open-invitation:hover {
+    transform: translateY(-2px);
+    background: #fffaf4;
+    box-shadow: 0 10px 28px rgba(22, 0, 0, .24);
+}
+
+.open-invitation i {
+    font: normal 1.2rem/1 Georgia, serif;
+}
+
+.gate-footnote {
+    margin: 15px 0 0;
+    color: rgba(255, 250, 244, .62);
+    font: 300 .65rem/1.5 "Be Vietnam Pro", sans-serif;
+    letter-spacing: .04em;
+}
+
+body.invitation-open .invitation-gate {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.confetti-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+@media (max-width: 520px) {
+    .gate-card {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .gate-card {
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .gate-card h2 {
+        font-size: clamp(1.35rem, 9vw, 3.2rem);
+    }
+
+    .gate-note {
+        font-size: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invitation-gate,
+    .open-invitation {
+        transition: none;
+    }
+}
+
+
+/* RSVP guest-count selector matches the existing form fields. */
+.rsvp-card select {
+    display: block;
+    width: 100%;
+    margin: 8px 0 20px;
+    padding: 12px 14px;
+    border: 1px solid #d8d4d0;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem "Playfair Display", Georgia, serif;
+    outline-color: var(--wine);
+}
+
+.rsvp-card select:focus {
+    border-color: var(--wine);
+}
+
+.rsvp-card button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
