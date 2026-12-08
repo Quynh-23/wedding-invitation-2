@@ -632,7 +632,7 @@ input {
 }
 
 .vertical-names span {
-    font-size: 1.3em
+    font-size: 0.9em
 }
 
 .feature-card img {
@@ -1072,7 +1072,7 @@ footer small {
    compact floating controls, and no horizontal overflow.
    ========================================================= */
 :root {
-    --page-width: 820px;
+    --page-width: 620px;
     --control-size: 42px;
 }
 
@@ -1874,7 +1874,7 @@ body.reveal-ready [data-reveal].is-visible {
 
 .vertical-names .name-amp {
     display: block;
-    font-size: 1.62em;
+    font-size: 1.52em;
     line-height: 1;
     margin: .02em 0 .04em;
 }
@@ -1938,6 +1938,15 @@ body.reveal-ready [data-reveal].is-visible {
         font-size: clamp(1.12rem, 4.2vw, 1.45rem);
         line-height: 1.35;
     }
+
+    .vertical-names span {
+        font-size: clamp(2.5rem, 8vw, 2.8rem);
+    }
+
+    .vertical-names .name-amp {
+        font-size: 1.35em;
+    }
+
 }
 
 @media (max-width: 360px) {
@@ -2021,7 +2030,7 @@ body.reveal-ready [data-reveal].is-visible {
     max-width: 100%;
     margin: 0;
     text-align: center;
-    font-size: clamp(1.9rem, 4vw, 2.35rem);
+    font-size: clamp(1.6rem, 4vw, 2.35rem);
     line-height: 1.25;
 }
 
